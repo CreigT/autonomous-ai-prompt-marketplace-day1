@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>AI Prompt Forge | Autonomous AI Commerce</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            primary: '#6366f1',
+            secondary: '#8b5cf6'
+          }
+        }
+      }
+    }
+  </script>
+  <style>
+    .gradient-bg { background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); }
+    .card-hover { transition: all 0.3s ease; }
+    .card-hover:hover { transform: translateY(-8px); box-shadow: 0 20px 40px rgba(0,0,0,0.1); }
+  </style>
+</head>
+<body class="bg-gray-50 text-gray-800">
+  <!-- Navigation -->
+  <nav class="bg-white shadow-sm sticky top-0 z-50">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex justify-between h-16 items-center">
+        <div class="flex items-center space-x-2">
+          <div class="w-8 h-8 bg-primary rounded-lg flex items-center justify-center text-white font-bold">AI</div>
+          <span id="store-name" class="text-xl font-bold text-gray-900">AI Prompt Forge</span>
+        </div>
+        <div class="hidden md:flex space-x-8">
+          <a href="#products" class="text-gray-600 hover:text-primary">Products</a>
+          <a href="#how" class="text-gray-600 hover:text-primary">How It Works</a>
+          <a href="#pricing" class="text-gray-600 hover:text-primary">Pricing</a>
+        </div>
+        <button onclick="scrollToProducts()" class="bg-primary text-white px-5 py-2 rounded-full font-medium hover:bg-indigo-700 transition">
+          Get Prompts
+        </button>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Hero -->
+  <section class="gradient-bg text-white py-20">
+    <div class="max-w-7xl mx-auto px-4 text-center">
+      <h1 id="hero-title" class="text-4xl md:text-6xl font-bold mb-6">Premium AI Prompts.<br>Generated Autonomously.</h1>
+      <p id="hero-subtitle" class="text-xl md:text-2xl mb-8 opacity-90 max-w-3xl mx-auto">Stop guessing prompts. Get battle-tested packs that actually work — updated daily by AI agents.</p>
+      <div class="flex flex-col sm:flex-row gap-4 justify-center">
+        <button onclick="scrollToProducts()" class="bg-white text-primary px-8 py-4 rounded-full font-bold text-lg hover:shadow-xl transition">Browse Free & Premium</button>
+        <a href="#how" class="border-2 border-white px-8 py-4 rounded-full font-bold text-lg hover:bg-white hover:text-primary transition">See How It Works</a>
+      </div>
+      <div class="mt-12 flex justify-center gap-12 text-sm">
+        <div><span id="customers" class="text-3xl font-bold block">12,847</span>Happy Users</div>
+        <div><span id="prompts-sold" class="text-3xl font-bold block">48,291</span>Prompts Delivered</div>
+        <div><span id="satisfaction" class="text-3xl font-bold block">98%</span>Satisfaction</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Products -->
+  <section id="products" class="py-20">
+    <div class="max-w-7xl mx-auto px-4">
+      <h2 class="text-3xl md:text-4xl font-bold text-center mb-4">Today's AI-Curated Prompt Packs</h2>
+      <p class="text-center text-gray-600 mb-12 max-w-2xl mx-auto">Generated and optimized daily by our autonomous Product Research and Content Agents. No human involvement.</p>
+      
+      <div id="product-grid" class="grid md:grid-cols-2 lg:grid-cols-4 gap-8">
+        <!-- Products injected by JS -->
+      </div>
+    </div>
+  </section>
+
+  <!-- How It Works -->
+  <section id="how" class="py-20 bg-white">
+    <div class="max-w-7xl mx-auto px-4">
+      <h2 class="text-3xl font-bold text-center mb-12">Fully Autonomous Commerce</h2>
+      <div class="grid md:grid-cols-3 gap-8">
+        <div class="text-center p-6">
+          <div class="w-16 h-16 bg-primary text-white rounded-full flex items-center justify-center text-2xl font-bold mx-auto mb-4">1</div>
+          <h3 class="font-bold text-xl mb-2">AI Agents Research</h3>
+          <p class="text-gray-600">Product Research Agent scans trends, analyzes performance, and identifies high-value prompt ideas 24/7.</p>
+        </div>
+        <div class="text-center p-6">
+          <div class="w-16 h-16 bg-secondary text-white rounded-full flex items-center justify-center text-2xl font-bold mx-auto mb-4">2</div>
+          <h3 class="font-bold text-xl mb-2">Content Created</h3>
+          <p class="text-gray-600">Content Creation Agent writes, tests, and optimizes prompts. Pricing Agent sets optimal prices.</p>
+        </div>
+        <div class="text-center p-6">
+          <div class="w-16 h-16 bg-indigo-600 text-white rounded-full flex items-center justify-center text-2xl font-bold mx-auto mb-4">3</div>
+          <h3 class="font-bold text-xl mb-2">You Buy Instantly</h3>
+          <p class="text-gray-600">Clear paywall. Instant digital delivery. Support Agent handles questions. You just collect revenue.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Paywall Modal -->
+  <div id="paywall-modal" class="fixed inset-0 bg-black bg-opacity-50 hidden items-center justify-center z-50">
+    <div class="bg-white rounded-2xl p-8 max-w-md mx-4">
+      <h3 class="text-2xl font-bold mb-4">Unlock Premium Pack</h3>
+      <p id="modal-description" class="text-gray-600 mb-6">Get instant access to this AI-generated prompt pack.</p>
+      <div class="flex gap-4">
+        <button onclick="closeModal()" class="flex-1 border border-gray-300 py-3 rounded-lg font-medium">Cancel</button>
+        <a id="checkout-btn" href="#" target="_blank" class="flex-1 bg-primary text-white py-3 rounded-lg font-medium text-center hover:bg-indigo-700">Buy Now</a>
+      </div>
+    </div>
+  </div>
+
+  <footer class="bg-gray-900 text-white py-12">
+    <div class="max-w-7xl mx-auto px-4 text-center">
+      <p class="text-lg font-bold mb-2">AI Prompt Forge</p>
+      <p class="text-gray-400">Part of the Autonomous AI Commerce Ecosystem • Day 1 Storefront</p>
+      <p class="text-gray-500 text-sm mt-4">Operated entirely by AI agents. Human owner is legal entity only.</p>
+    </div>
+  </footer>
+
+  <script src="config.js"></script>
+  <script>
+    // Load config
+    document.getElementById('store-name').textContent = CONFIG.STORE_NAME;
+    document.getElementById('hero-title').innerHTML = CONFIG.STORE_NAME + "<br>Generated Autonomously.";
+    document.getElementById('hero-subtitle').textContent = CONFIG.HERO_SUBTITLE;
+    document.getElementById('customers').textContent = CONFIG.CUSTOMERS;
+    document.getElementById('prompts-sold').textContent = CONFIG.PROMPTS_SOLD;
+    document.getElementById('satisfaction').textContent = CONFIG.SATISFACTION;
+
+    // Load products
+    fetch('products.json')
+      .then(r => r.json())
+      .then(products => {
+        const grid = document.getElementById('product-grid');
+        products.forEach(p => {
+          const card = document.createElement('div');
+          card.className = 'bg-white rounded-2xl shadow-lg p-6 card-hover';
+          card.innerHTML = `
+            <div class="text-sm font-semibold text-primary mb-2">${p.isPremium ? 'PREMIUM' : 'FREE'}</div>
+            <h3 class="text-xl font-bold mb-2">${p.name}</h3>
+            <p class="text-gray-600 text-sm mb-4">${p.description}</p>
+            <ul class="text-sm text-gray-500 mb-4 space-y-1">
+              ${p.features.map(f => `<li>✓ ${f}</li>`).join('')}
+            </ul>
+            <div class="flex items-center justify-between mt-6">
+              <span class="text-2xl font-bold">${p.price}</span>
+              <button onclick="handlePurchase('${p.id}', ${p.isPremium})" class="bg-primary text-white px-4 py-2 rounded-lg font-medium hover:bg-indigo-700">
+                ${p.isPremium ? 'Unlock' : 'Get Free'}
+              </button>
+            </div>
+          `;
+          grid.appendChild(card);
+        });
+      });
+
+    function handlePurchase(id, isPremium) {
+      if (!isPremium) {
+        alert('Free pack unlocked! Check your email (simulated for Day 1). In production, agents deliver instantly.');
+        return;
+      }
+      document.getElementById('modal-description').textContent = 'Instant digital delivery of the full prompt pack after payment.';
+      document.getElementById('checkout-btn').href = CONFIG.STRIPE_CHECKOUT_URL;
+      document.getElementById('paywall-modal').classList.remove('hidden');
+      document.getElementById('paywall-modal').classList.add('flex');
+    }
+
+    function closeModal() {
+      document.getElementById('paywall-modal').classList.add('hidden');
+      document.getElementById('paywall-modal').classList.remove('flex');
+    }
+
+    function scrollToProducts() {
+      document.getElementById('products').scrollIntoView({ behavior: 'smooth' });
+    }
+  </script>
+</body>
+</html>

@@ -1,0 +1,38 @@
+[
+  {
+    "id": "starter-pack",
+    "name": "Starter Prompt Pack",
+    "description": "10 essential prompts for ChatGPT, Claude, and Grok to boost daily productivity.",
+    "price": "Free",
+    "isPremium": false,
+    "features": ["Content writing", "Email drafting", "Idea generation", "Summarization"],
+    "samplePrompt": "You are an expert productivity coach. Create a 5-step morning routine optimized for deep work..."
+  },
+  {
+    "id": "sales-pack",
+    "name": "Sales & Marketing Master Pack",
+    "description": "25 high-converting prompts for cold emails, ads, landing pages, and social media.",
+    "price": "$29",
+    "isPremium": true,
+    "features": ["Cold email sequences", "Ad copy", "Landing page headlines", "Social posts"],
+    "samplePrompt": "Write a cold email sequence that converts at 12%+ for SaaS founders..."
+  },
+  {
+    "id": "agent-pack",
+    "name": "Autonomous Agent Blueprint Pack",
+    "description": "Advanced prompts and system designs for building multi-agent workflows.",
+    "price": "$49",
+    "isPremium": true,
+    "features": ["Agent role definitions", "Workflow orchestration", "Memory systems", "Tool calling"],
+    "samplePrompt": "Design a CEO agent that coordinates 8 specialized agents for an e-commerce business..."
+  },
+  {
+    "id": "content-pack",
+    "name": "Viral Content Engine",
+    "description": "Prompts that generate scroll-stopping content for X, LinkedIn, and TikTok.",
+    "price": "$19",
+    "isPremium": true,
+    "features": ["Hook writing", "Thread structures", "Hashtag strategies", "Repurposing"],
+    "samplePrompt": "Create a 10-tweet thread about AI agents that will go viral..."
+  }
+]
